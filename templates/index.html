@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>College Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .chatbox {
+      height: 350px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .message {
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 12px;
+      max-width: 80%;
+      animation: slideFade 0.3s ease;
+    }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .user {
+      background: #ffd369;
+      color: #000;
+      margin-left: auto;
+    }
+    .bot {
+      background: #00d1ff;
+      color: #000;
+      margin-right: auto;
+    }
+    .chat-form {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255,255,255,0.85);
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #ff1e4d;
+      transform: scale(1.05);
+    }
+    .hint {
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>College Chatbot</h1>
+    <div id="chatbox" class="chatbox"></div>
+    <form id="chatForm" class="chat-form" onsubmit="return false;">
+      <input id="question" placeholder="Ask about college rules, timings, exams..." autocomplete="off" />
+      <button id="send">Send</button>
+    </form>
+    <p class="hint">Tip: I can answer FAQs. Try: "library hours", "ID card lost", "re-evaluation".</p>
+  </div>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+    const qInput = document.getElementById('question');
+    const form = document.getElementById('chatForm');
+
+    function addMessage(from, text) {
+      const el = document.createElement('div');
+      el.className = 'message ' + (from === 'bot' ? 'bot' : 'user');
+      el.textContent = text;
+      chatbox.appendChild(el);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    async function sendQuestion(q) {
+      addMessage('user', q);
+      qInput.value = '';
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({question: q})
+        });
+        const j = await res.json();
+        if (j.ok) addMessage('bot', j.answer);
+        else addMessage('bot', 'Error: ' + (j.error || 'unknown'));
+      } catch (e) {
+        addMessage('bot', 'Network error: ' + e.message);
+      }
+    }
+
+    form.addEventListener('submit', () => {
+      const q = qInput.value.trim();
+      if (q) sendQuestion(q);
+    });
+
+    addMessage('bot', '👋 Hello! Ask me anything about college facilities, rules, or timings.');
+  </script>
+</body>
+</html>
