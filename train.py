@@ -22,8 +22,6 @@ extra_faqs = [
     ("minimum attendance", "The minimum attendance required is 75%."),
     ("attendence rule", "You need 75% attendance to be eligible for exams."),
     
-    ("what is the fees for bca", "The BCA course fee is approximately ₹60,000 per year."),
-    ("bca fees", "The BCA course fee is approximately ₹60,000 per year."),
     
     ("how to apply for leave", "You can apply for leave through the college portal or submit a written application."),
     ("leave application", "Submit your leave request on the college portal or to the admin office."),
@@ -31,8 +29,8 @@ extra_faqs = [
     ("where is the office", "The college office is located on the ground floor, near the main entrance."),
     ("office location", "The office is on the ground floor near the main gate."),
     
-    ("who is the principal", "Dr. Anita Sharma is the current principal of the college."),
-    ("principle name", "The principal of the college is Dr. Anita Sharma."),
+    ("who is the principal", "Dr. Manjunatha. P is the current principal of the college."),
+    ("principle name", "The principal of the college is Dr. Manjunatha. P."),
     
     ("library timings", "The library is open from 9 AM to 5 PM."),
     ("is library open today", "Yes, the library is open from 9 AM to 5 PM on working days."),
